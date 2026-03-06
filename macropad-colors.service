@@ -1,0 +1,13 @@
+[Unit]
+Description=Framework 16 Macropad RGB Color Controller
+After=default.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 %h/1-Projects/qmk_firmware_setled/macropad_colors.py --watch
+ExecStop=/usr/bin/python3 %h/1-Projects/qmk_firmware_setled/macropad_colors.py --off
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target
