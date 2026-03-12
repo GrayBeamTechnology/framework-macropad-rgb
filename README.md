@@ -27,6 +27,7 @@ Per-key RGB color control for the Framework Laptop 16 macropad module, with laye
 | Key type | Day | Night |
 |----------|-----|-------|
 | Navigation (arrows, Home/End, PgUp/PgDn) | Blue | Burnt red |
+| Copilot (center of arrow cluster) | Teal | Deep plum |
 | RGB controls | Pink | Blood red |
 | Backlight stepping | Yellow | Amber |
 
@@ -69,7 +70,23 @@ cp framework_macropad_default.uf2 /run/media/$USER/RPI-RP2/
 qmk flash -kb framework/macropad -km default
 ```
 
-**Entering bootloader mode:** Use Via ([usevia.app](https://usevia.app)) to remap a key to `QK_BOOT`, or press the physical BOOTSEL button on the RP2040 while plugging in.
+**Entering bootloader mode:** You can trigger bootloader mode from software using `fwupdtool` (no physical button needed):
+
+```bash
+# Find the macropad's device GUID
+fwupdmgr get-devices | grep -A 5 'Macropad'
+
+# Trigger bootloader — macropad reboots and mounts as RPI-RP2
+sudo fwupdtool detach <device-id-or-guid>
+
+# Mount and flash
+sudo mount /dev/sdX1 /mnt
+sudo cp framework_macropad_default.uf2 /mnt/
+sync
+sudo umount /mnt
+```
+
+Alternatively, use Via ([usevia.app](https://usevia.app)) to remap a key to `QK_BOOT`, or press the physical BOOTSEL button on the RP2040 while plugging in.
 
 ### 3. Set up the color controller
 
@@ -136,8 +153,17 @@ macropad_colors.py --layer fn       # Force FN layer colors
 macropad_colors.py --off            # Disable remote RGB (return to firmware animations)
 ```
 
+## Surviving firmware updates
+
+If you accept a Framework firmware update through fwupd/GNOME Software, it will overwrite your custom QMK build with stock firmware (which lacks `rgb_remote`). Your colors will stop working.
+
+**To recover:** Flash the custom UF2 again using the bootloader instructions above, then run `python3 macropad_colors.py` to reapply colors.
+
+**To prevent future nags:** Make sure your custom firmware is built on top of the latest Framework release (currently v0.3.1). When `device_version` in `info.json` matches what fwupd expects, it won't offer an update. See the [blog post](https://graybeam.tech/framework-macropad-rgb/) for detailed rebase instructions.
+
 ## Credits
 
+- **[Adam Pippin](https://gitlab.com/nucleardog)** — created the `rgb_remote` USB protocol for controlling Framework macropad LEDs from the host. The `RgbRemote.py` HID interface and QMK firmware modifications (`rgb_remote.c/h`) are his work, released under CC0. His [QMK fork](https://gitlab.com/nucleardog/qmk_firmware_fw16) made this entire project possible.
 - **[Framework Computer](https://frame.work)** — for building an open, modular laptop with QMK firmware support and a raw HID interface for LED control. This project exists because Framework chose openness over lock-in.
 - **[QMK Firmware](https://qmk.fm)** — the open-source keyboard firmware that makes custom keymaps and RGB control possible.
 - Built with [Claude Code](https://claude.ai/code) by [Gray Beam Technology](https://graybeam.tech).

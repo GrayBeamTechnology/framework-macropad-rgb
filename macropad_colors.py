@@ -66,7 +66,7 @@ FN_TYPES = [
     'rgb',   'rgb',   'rgb',   'rgb',
     'func',  'rgb',   'rgb',   'rgb',
     'nav',   'nav',   'nav',   'rgb',
-    'nav',   'off',   'nav',   'rgb',
+    'nav',   'cplt',  'nav',   'rgb',
     'nav',   'nav',   'nav',   'bl',
     'nav',   'nav',   'nav',   'bl',
 ]
@@ -83,7 +83,7 @@ DAY_COLORS = {
     'nav':   (0, 140, 255),     # blue — navigation
     'rgb':   (255, 60, 180),    # pink — RGB controls
     'bl':    (255, 200, 0),     # yellow — backlight
-    'off':   (0, 0, 0),         # off — no function
+    'cplt':  (0, 255, 180),     # teal — copilot key
 }
 
 NIGHT_COLORS = {
@@ -95,7 +95,7 @@ NIGHT_COLORS = {
     'nav':   (120, 15, 0),      # deep burnt red
     'rgb':   (150, 8, 0),       # blood red
     'bl':    (130, 25, 0),      # dark amber
-    'off':   (0, 0, 0),         # off
+    'cplt':  (80, 0, 60),       # deep plum — copilot key
 }
 
 

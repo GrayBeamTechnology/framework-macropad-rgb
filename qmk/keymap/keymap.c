@@ -40,7 +40,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
      *  4 keys │ Home  │   ↑   │ Page  │RGB Nxt│
      *         │       │       │ Up    │Effect │
      *         ├───────┼───────┼───────┼───────┤
-     *  4 keys │  ←    │       │   →   │RGB Prv│
+     *  4 keys │  ←    │ Cplt  │   →   │RGB Prv│
      *         │       │       │       │Effect │
      *         ├───────┼───────┼───────┼───────┤
      *  4 keys │ End   │  ↓    │ Page  │ BL    │
@@ -55,7 +55,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         RGB_TOG, RGB_SPI, RGB_HUI, RGB_SAI,
         _______, RGB_SPD, RGB_HUD, RGB_SAD,
         KC_HOME, KC_UP,   KC_PGUP, RGB_MOD,
-        KC_LEFT, XXXXXXX, KC_RGHT, RGB_RMOD,
+        KC_LEFT, KC_CPLT, KC_RGHT, RGB_RMOD,
         KC_END,  KC_DOWN, KC_PGDN, BL_STEP,
         KC_INS,  KC_INS,  KC_DEL,  BL_STEP
     ),
